@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Escape Room | Alamuri Ratnamala Institute of Engineering and Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#070A1A; --panel:#0E1330; --panel2:#141A40; --line:#2A3270;
+  --text:#EEF2FF; --muted:#A5B0D6; --cyan:#5CE1FF; --violet:#9B7BFF; --amber:#FFC14D; --bad:#FF8A8A; --ok:#7CF0B0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(155,123,255,.28),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(92,225,255,.16),transparent 60%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.95rem;color:var(--muted)}
+nav a{color:var(--text);text-decoration:none;font-weight:600;border:1px solid var(--cyan);padding:9px 18px;border-radius:999px}
+nav a:hover{background:var(--cyan);color:var(--ink)}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.college{color:var(--cyan);font-weight:600;margin:0 0 14px}
+h1{font:800 clamp(2.8rem,8vw,5.6rem)/.95 Sora,sans-serif;margin:0 0 20px;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.25rem;color:var(--muted);max-width:30em;margin:0 0 28px}
+.cta{display:inline-block;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#070A1A;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:12px}
+.lock{justify-self:center;width:min(100%,280px)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 64px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.fact b{display:block;font:600 1.15rem Sora,sans-serif;margin-bottom:4px}
+.fact span{color:var(--muted);font-size:.95rem}
+h2{font:800 2rem/1.15 Sora,sans-serif;margin:0 0 8px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 64px;padding:0;list-style:none}
+.how li{padding:20px;border-left:3px solid var(--violet);background:var(--panel)}
+.how b{display:block;margin-bottom:4px}
+.how span{color:var(--muted);font-size:.95rem}
+.formbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,40px);margin-bottom:64px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.95rem;margin:16px 0 6px}
+input,select{width:100%;padding:13px 14px;font:inherit;color:var(--text);background:var(--ink);border:1px solid var(--line);border-radius:10px}
+input::placeholder{color:#6c77a6}
+input:read-only{opacity:.75}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.hint{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.member{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:6px 20px 20px;margin-top:22px}
+.member h3{font:600 1.1rem Sora,sans-serif;margin:16px 0 0;color:var(--amber)}
+button{width:100%;margin-top:28px;padding:16px;font:700 1.05rem Inter,sans-serif;color:#070A1A;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+button:disabled{opacity:.6;cursor:wait}
+/* OTP controls */
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0}
+.ghost{width:auto;margin:0;padding:0 18px;white-space:nowrap;font-size:.95rem;background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+.ghost:hover:not(:disabled){background:var(--cyan);color:var(--ink)}
+.ghost:disabled{cursor:not-allowed}
+#otpBox{display:none;margin-top:10px}
+.status{font-size:.9rem;margin:6px 0 0;min-height:1.3em}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+#msg{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;border:1px solid var(--cyan);background:rgba(92,225,255,.08)}
+#msg.err{border-color:var(--bad);background:rgba(255,138,138,.08);color:var(--bad)}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:.95rem;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.lock{order:-1;width:150px;justify-self:start}.facts,.how,.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.lock{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="ARMIET Cyber Security Club logo" width="44" height="44" style="object-fit:contain">Cyber Security Club</span><a href="#register">Register</a></nav>
+
+  <header class="hero">
+    <div>
+      <p class="college">Alamuri Ratnamala Institute of Engineering and Technology</p>
+      <h1>Cyber <em>Escape</em> Room</h1>
+      <p class="lead">Crack the codes, trace the hacker and escape before the system locks you out. Bring a team of up to three.</p>
+      <a class="cta" href="#register">Register your team</a>
+    </div>
+    <img class="lock" src="logo.png" alt="ARMIET Cyber Security Club logo" style="filter:drop-shadow(0 0 28px rgba(92,225,255,.35))">
+  </header>
+
+  <section class="facts" aria-label="Event details">
+    <div class="fact"><b>14 March 2027</b><span>Event date</span></div>
+    <div class="fact"><b>Cyber Security Lab</b><span>Where to report</span></div>
+    <div class="fact"><b>1 to 3 members</b><span>Per team</span></div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="how">
+      <li><b>Register</b><span>Fill in your team and member details below.</span></li>
+      <li><b>Report to the room</b><span>Arrive on your slot with your college ID.</span></li>
+      <li><b>Solve and escape</b><span>Decode clues together before time runs out.</span></li>
+    </ol>
+  </section>
+
+  <section id="register" class="formbox" aria-labelledby="reg">
+    <h2 id="reg">Register your team</h2>
+    <p class="sub">One form per team. The team leader’s contact details are used for updates.</p>
+    <form id="f">
+      <div class="grid">
+        <div class="full"><label for="team">Team name</label><input id="team" name="team" required autocomplete="off"></div>
+
+        <div class="full">
+          <label for="email">Team leader email</label>
+          <div class="row">
+            <input id="email" name="email" type="email" required autocomplete="email">
+            <button type="button" id="sendBtn" class="ghost">Send OTP</button>
+          </div>
+          <div id="otpBox">
+            <div class="row">
+              <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" autocomplete="one-time-code" aria-label="Email OTP">
+              <button type="button" id="verifyBtn" class="ghost">Verify</button>
+            </div>
+          </div>
+          <p id="emailStatus" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="full"><label for="phone">Team leader phone</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" title="10-digit mobile number" placeholder="10-digit number" required autocomplete="tel"></div>
+        <div class="full"><label for="size">Number of members</label>
+          <select id="size" name="size"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+          <p class="hint">A team can have at most 3 members.</p></div>
+      </div>
+      <input type="hidden" id="token" name="token">
+      <div id="members"></div>
+      <button id="go" type="submit">Register team</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <footer>Organised by the Computer Engineering Department and Cyber Security Club</footer>
+</div>
+
+<script>
+// Paste your Google Apps Script web app URL (see Code.gs) between the quotes.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyrTSGgODXpyFVDOnr0XWpdTjP_Is-ZAW_d0RDqbxRCYWFZTWSbftlHtRA0Xk30GMS41g/exec";
+
+const $ = id => document.getElementById(id);
+const sizeEl = $("size"), membersEl = $("members"), msg = $("msg");
+const emailEl = $("email"), sendBtn = $("sendBtn"), verifyBtn = $("verifyBtn");
+const otpEl = $("otp"), otpBox = $("otpBox"), tokenEl = $("token"), emailStatus = $("emailStatus");
+let cooldownTimer = null;
+
+function render(){
+  const n = +sizeEl.value;
+  membersEl.innerHTML = "";
+  for(let i=1;i<=n;i++){
+    membersEl.insertAdjacentHTML("beforeend",`
+    <div class="member">
+      <h3>Member ${i}${i===1?" (team leader)":""}</h3>
+      <div class="grid">
+        <div><label for="name${i}">Full name</label><input id="name${i}" name="name${i}" required autocomplete="off"></div>
+        <div><label for="roll${i}">Roll number</label><input id="roll${i}" name="roll${i}" required autocomplete="off"></div>
+        <div><label for="dept${i}">Department</label><input id="dept${i}" name="dept${i}" required autocomplete="off"></div>
+        <div><label for="year${i}">Year</label><select id="year${i}" name="year${i}" required>
+          <option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+      </div>
+    </div>`);
+  }
+}
+sizeEl.addEventListener("change", render); render();
+
+function show(t, err){ msg.textContent = t; msg.className = err ? "err" : ""; msg.style.display = "block"; }
+function setStatus(t, kind){ emailStatus.textContent = t; emailStatus.className = "status " + (kind || ""); }
+function configured(){
+  if(ENDPOINT.startsWith("PASTE")){ setStatus("https://script.google.com/macros/s/AKfycbyrTSGgODXpyFVDOnr0XWpdTjP_Is-ZAW_d0RDqbxRCYWFZTWSbftlHtRA0Xk30GMS41g/exec", "bad"); return false; }
+  return true;
+}
+async function api(data){
+  const r = await fetch(ENDPOINT, { method:"POST", body:new URLSearchParams(data) });
+  return r.json();
+}
+function startCooldown(sec){
+  clearInterval(cooldownTimer);
+  sendBtn.disabled = true;
+  cooldownTimer = setInterval(() => {
+    sec--;
+    if(sec <= 0){ clearInterval(cooldownTimer); sendBtn.disabled = false; sendBtn.textContent = "Resend OTP"; }
+    else sendBtn.textContent = "Resend in " + sec + "s";
+  }, 1000);
+  sendBtn.textContent = "Resend in " + sec + "s";
+}
+function resetVerification(){
+  tokenEl.value = ""; otpEl.value = ""; otpBox.style.display = "none";
+  emailEl.readOnly = false; clearInterval(cooldownTimer);
+  sendBtn.disabled = false; sendBtn.textContent = "Send OTP"; setStatus("");
+}
+
+emailEl.addEventListener("input", () => { if(tokenEl.value || otpBox.style.display === "block") resetVerification(); });
+
+sendBtn.addEventListener("click", async () => {
+  if(!configured()) return;
+  if(!emailEl.checkValidity() || !emailEl.value){ setStatus("Enter a valid email first.", "bad"); emailEl.focus(); return; }
+  sendBtn.disabled = true; setStatus("Sending OTP…");
+  try{
+    const res = await api({ action:"sendOtp", email:emailEl.value });
+    if(res.ok){
+      otpBox.style.display = "block"; otpEl.focus();
+      setStatus("OTP sent. Check your inbox and spam folder.", "ok");
+      startCooldown(60);
+    }else{ setStatus(res.error, "bad"); sendBtn.disabled = false; }
+  }catch(e){ setStatus("Could not send the OTP. Check your connection.", "bad"); sendBtn.disabled = false; }
+});
+
+verifyBtn.addEventListener("click", async () => {
+  if(!/^\d{6}$/.test(otpEl.value.trim())){ setStatus("Enter the 6-digit OTP.", "bad"); return; }
+  verifyBtn.disabled = true; setStatus("Verifying…");
+  try{
+    const res = await api({ action:"verifyOtp", email:emailEl.value, otp:otpEl.value.trim() });
+    if(res.ok){
+      tokenEl.value = res.token; emailEl.readOnly = true; otpBox.style.display = "none";
+      clearInterval(cooldownTimer); sendBtn.disabled = true; sendBtn.textContent = "Verified";
+      setStatus("Email verified ✓", "ok");
+    }else setStatus(res.error, "bad");
+  }catch(e){ setStatus("Could not verify. Check your connection.", "bad"); }
+  finally{ verifyBtn.disabled = false; }
+});
+
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if(!configured()) return;
+  if(!tokenEl.value){ setStatus("Verify your email with the OTP before registering.", "bad"); emailEl.scrollIntoView({block:"center"}); return; }
+  const btn = $("go"); btn.disabled = true;
+  try{
+    const data = Object.fromEntries(new FormData(ev.target));
+    data.action = "register";
+    const res = await api(data);
+    if(res.ok){
+      ev.target.reset(); resetVerification(); render();
+      show("Team registered. See you at the Cyber Escape Room!", false);
+    }else show(res.error || "Registration failed.", true);
+  }catch(e){ show("Could not send your registration. Check your connection and try again.", true); }
+  finally{ btn.disabled = false; }
+});
+</script>
+</body>
+</html>
